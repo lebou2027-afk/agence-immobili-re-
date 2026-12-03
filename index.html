@@ -578,4 +578,10 @@ function pdf(id){
  const pages=body.map((x,i)=>`<section><div class="bn"><img class="lg" src="${LOGO}" alt=""><div class="bx2"><span class="nm">${ag}</span><span class="inf">${[[g.adr,g.tel&&'Tél. : '+g.tel],[g.ninea&&'NINEA : '+g.ninea,g.rccm&&'RCCM : '+g.rccm,g.ger&&'Gérant(e) : '+g.ger]].map(l=>l.filter(Boolean).map(esc).join(' &nbsp;|&nbsp; ')).filter(Boolean).join('<br>')}</span></div></div><div class="bd ct" style="font-size:${CF}pt">${i==0?`<h1>${T}<small>N° ${o}</small></h1>`:''}${x}</div><div class="ft">${ag} – ${T} – Page ${i+1}/4</div></section>`).join('');
  const html=(`<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contrat ${o}</title><style>${CSSK}</style></head><body><div class="no"><button class="dl" onclick="parent.pdfK()">📄 Télécharger le PDF</button><button class="fm" onclick="parent.closeK()">Fermer</button></div>${pages.replace(/ ([:;?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')}<script>function z(){document.body.style.zoom=Math.min(1,innerWidth/(210*96/25.4+16))}z();onresize=z<\/script></body></html>`);showK(html)}
 const dg=$('dg');$('lg').src=LOGO;{const ic=document.createElement('link');ic.rel='icon';ic.href=LOGO;document.head.appendChild(ic)}nav();render();try{const z=localStorage.getItem('asi_rep');document.body.classList.add('rep')}catch(e){}
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body></html>
